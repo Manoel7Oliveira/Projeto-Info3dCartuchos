@@ -56,7 +56,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-white/20">
-        <p className="mx-auto max-w-6xl px-4 py-6 pr-24 text-xs leading-relaxed text-white/85 sm:px-6 sm:pr-28">
+        <p className="mx-auto max-w-6xl px-4 py-6 pr-40 text-xs leading-relaxed text-white/85 sm:px-6 sm:pr-48">
           © {currentYear} {siteConfig.name}. Epson, HP, Brother, Canon e Kyocera são marcas
           registradas de seus respectivos fabricantes.
         </p>
