@@ -1,7 +1,6 @@
-import { WhatsAppFloatingButton } from "@/components/whatsapp-floating-button";
-
 import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
+import { StoreAssistant } from "./_components/store-assistant/store-assistant";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -17,7 +16,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
-      <WhatsAppFloatingButton />
+      <StoreAssistant />
     </>
   );
 }
