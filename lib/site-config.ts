@@ -5,25 +5,26 @@
 export const siteConfig = {
   name: "Info3D Cartuchos",
   description:
-    "Venda, aluguel e conserto de impressoras Epson, HP, Brother, Canon e Kyocera. Fale com a Info3D Cartuchos pelo WhatsApp.",
+    "Venda, aluguel e conserto de impressoras Epson, HP, Brother, Canon e Kyocera em Piabetá, Magé – RJ. Fale com a Info3D Cartuchos pelo WhatsApp.",
 
   /**
    * Número do WhatsApp no formato internacional, só dígitos:
-   * 55 (Brasil) + DDD + número. Ex.: "5511987654321".
-   * TODO: trocar pelo número real da loja.
+   * 55 (Brasil) + DDD + número.
    */
-  whatsappNumber: "5511999999999",
+  whatsappNumber: "5521985285092",
 
-  /** TODO: trocar pelo endereço real da loja. */
   address: {
-    street: "Rua Exemplo, 123 – Centro",
-    city: "Sua Cidade – UF",
+    street: "Rua Brasil, 196 – Piabetá",
+    city: "Magé – RJ, CEP 25931-778",
+    /** Busca usada no link "Abrir no Google Maps": abre a ficha da loja. */
+    mapsQuery: "Info 3D Cartuchos - Piabetá, R. Brasil, 196 - Piabetá, Magé - RJ",
   },
 
-  /** TODO: conferir o horário de atendimento. */
+  /** Conforme a ficha da loja no Google. */
   openingHours: [
-    { days: "Segunda a sexta", hours: "8h às 18h" },
-    { days: "Sábado", hours: "8h às 12h" },
+    { days: "Segunda a sexta", hours: "9h às 18h" },
+    { days: "Sábado", hours: "9h às 17h" },
+    { days: "Domingo", hours: "Fechado" },
   ],
 
   navigation: [
@@ -44,8 +45,7 @@ export function formatBrazilianPhone(internationalNumber: string): string {
   return `(${areaCode}) ${localNumber.slice(0, splitAt)}-${localNumber.slice(splitAt)}`;
 }
 
-/** Link do Google Maps para o endereço da loja. */
+/** Link do Google Maps para a ficha da loja. */
 export function getMapsUrl(): string {
-  const query = `${siteConfig.address.street}, ${siteConfig.address.city}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.mapsQuery)}`;
 }
