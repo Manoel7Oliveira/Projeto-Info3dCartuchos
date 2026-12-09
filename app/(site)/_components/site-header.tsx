@@ -9,12 +9,12 @@ import { MobileNav } from "./mobile-nav";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-brand text-white backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#inicio"
-          className="rounded-md outline-none focus-visible:ring-3 focus-visible:ring-white/60"
+          className="shrink-0 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-white/60"
         >
-          <Logo tone="onBrand" />
+          <Logo isAboveTheFold />
           <span className="sr-only"> – voltar ao início</span>
         </a>
 

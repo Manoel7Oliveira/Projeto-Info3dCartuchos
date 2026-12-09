@@ -9,11 +9,11 @@ export async function SiteFooter() {
   const currentYear = await getCurrentYear();
 
   return (
-    <footer className="border-t border-border bg-white">
+    <footer className="bg-brand text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-[0.9375rem] leading-snug text-muted-foreground">
+          <p className="mt-4 max-w-xs text-[0.9375rem] leading-snug text-white/85">
             Venda, aluguel e conserto de impressoras Epson, HP, Brother, Canon e Kyocera.
           </p>
         </div>
@@ -25,7 +25,7 @@ export async function SiteFooter() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-sm text-[0.9375rem] text-muted-foreground outline-none hover:text-brand-solid focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="rounded-sm text-[0.9375rem] text-white/85 outline-none hover:text-white hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-white/60"
                 >
                   {item.label}
                 </a>
@@ -36,15 +36,17 @@ export async function SiteFooter() {
 
         <div>
           <p className="text-sm font-semibold">Atendimento</p>
-          <p className="mt-3 text-[0.9375rem] text-muted-foreground">
+          <p className="mt-3 text-[0.9375rem] text-white/85">
             WhatsApp {formatBrazilianPhone(siteConfig.whatsappNumber)}
           </p>
-          <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-            {siteConfig.address.street}, {siteConfig.address.city}
+          <p className="mt-1 text-[0.9375rem] leading-snug text-white/85">
+            {siteConfig.address.street}
+            <br />
+            <span className="whitespace-nowrap">{siteConfig.address.city}</span>
           </p>
           <WhatsAppLink
             message={whatsappMessages.general()}
-            variant="outline"
+            variant="inverse"
             size="lg"
             className="mt-4 h-11"
           >
@@ -53,8 +55,8 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 py-6 pr-24 text-xs leading-relaxed text-muted-foreground sm:px-6 sm:pr-28">
+      <div className="border-t border-white/20">
+        <p className="mx-auto max-w-6xl px-4 py-6 pr-24 text-xs leading-relaxed text-white/85 sm:px-6 sm:pr-28">
           © {currentYear} {siteConfig.name}. Epson, HP, Brother, Canon e Kyocera são marcas
           registradas de seus respectivos fabricantes.
         </p>

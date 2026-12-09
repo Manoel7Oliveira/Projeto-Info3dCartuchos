@@ -1,25 +1,36 @@
+import Image from "next/image";
+
+import logoImage from "@/public/brand/logo-info3d.png";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
 
 interface LogoProps {
-  /** "onBrand" sobre o fundo verde do cabeçalho; "onPaper" sobre fundo claro. */
-  tone?: "onBrand" | "onPaper";
+  /** true no cabeçalho: carrega a imagem sem esperar a rolagem. */
+  isAboveTheFold?: boolean;
   className?: string;
 }
 
-/** Marca da loja: quatro quadrados CMYK + nome. */
-export function Logo({ tone = "onPaper", className }: LogoProps) {
+/**
+ * Altura de exibição da logo, em px; a largura segue a proporção do arquivo.
+ * Mantenha igual à classe h-16 abaixo: o reset do Tailwind aplica `height: auto`
+ * em <img>, e sem altura explícita no CSS o Chrome acusa imagem lazy sem dimensões.
+ */
+const LOGO_HEIGHT = 64;
+const LOGO_WIDTH = Math.round((logoImage.width * LOGO_HEIGHT) / logoImage.height);
+
+/**
+ * Logo da loja (anel colorido + "INFO 3D" em branco).
+ * O texto é branco: use sempre sobre fundo escuro ou verde.
+ */
+export function Logo({ isAboveTheFold = false, className }: LogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span aria-hidden="true" className="grid size-6 shrink-0 grid-cols-2 gap-0.5">
-        <span className="rounded-[2px] bg-cmyk-c" />
-        <span className="rounded-[2px] bg-cmyk-m" />
-        <span className="rounded-[2px] bg-cmyk-y" />
-        <span className={cn("rounded-[2px]", tone === "onBrand" ? "bg-white" : "bg-ink")} />
-      </span>
-      <span className="font-heading text-lg leading-none font-bold tracking-tight whitespace-nowrap font-stretch-expanded">
-        {siteConfig.name}
-      </span>
-    </span>
+    <Image
+      src={logoImage}
+      alt={siteConfig.name}
+      width={LOGO_WIDTH}
+      height={LOGO_HEIGHT}
+      loading={isAboveTheFold ? "eager" : "lazy"}
+      className={cn("block h-16", className)}
+    />
   );
 }
