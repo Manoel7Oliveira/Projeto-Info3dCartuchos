@@ -54,7 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${archivo.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      {/* Extensões do navegador (ex.: ColorZilla) injetam atributos no <body> antes da hidratação.
+          suppressHydrationWarning vale só para os atributos do próprio body; os filhos seguem validados. */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col">
+        {children}
+      </body>
     </html>
   );
 }
